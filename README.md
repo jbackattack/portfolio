@@ -28,6 +28,10 @@ sh scripts/check-todos.sh
 
 Still needed: last name for page titles, a photo at `assets/jeremy.jpg` (About page), earlier roles with dates (ESPN, MLB Advanced Media), more passion projects, a short description of each AI agent, wreath sale results after the season, and approved testimonials with photos.
 
+## Tests
+
+Playwright tests live in `tests/` (their own `package.json`, so they never touch the site or its Vercel build). They open every page on a desktop and a phone screen, click through the navigation, check links and layout, and catch leftover placeholders. See `tests/README.md` for how to run them and a practice file with exercises.
+
 ## Testimonials
 
 Quotes come from LinkedIn recommendations. Get each person's OK to publish their words, name, and title before pasting them into the testimonials section of `index.html`.
