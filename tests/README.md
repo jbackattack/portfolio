@@ -1,61 +1,44 @@
-# Playwright tests for the portfolio
+# Playwright practice tests
 
-Practice tests for learning Playwright on a real site. They check the portfolio the way a visitor would: open pages, click things, resize the screen. Every test runs twice, once on a desktop screen and once on a phone (Pixel 7).
+Tests that check the portfolio like a visitor would: open pages, click things, resize the screen. Each test runs on a desktop screen and a phone.
 
-This folder has its own `package.json`, so it never affects the website or how Vercel builds it.
+## Set up (once)
 
-## Run them
-
-From this folder (`tests/`), the first time only:
+In this `tests/` folder:
 
 ```sh
 npm install
 npx playwright install chromium
 ```
 
-Then:
+## Run
 
 ```sh
-npm test                # run everything (starts the site for you)
-npm run test:headed     # watch a real browser do it
-npm run test:ui         # Playwright's interactive mode: great for learning
-npm run report          # open the HTML report from the last run
+npm test              # run everything
+npm run test:ui       # interactive mode, best for learning
+npm run test:headed   # watch a real browser
 ```
 
-Run one file or one screen size:
+The site starts by itself. Run one file with `npx playwright test 02-navigation`.
 
-```sh
-npx playwright test 02-navigation
-npx playwright test --project=phone
-npx playwright test -g "no yellow placeholders"
-```
+## The files
 
-The tests start the site themselves with `python3 python/04_serve.py` on port 8000. If it is already running, they reuse it.
+Easiest first. Open them in order.
 
-## The files, easiest first
+| File | What it checks |
+| --- | --- |
+| `01-smoke` | Every page opens, title and heading are right |
+| `02-navigation` | Header links go to the right pages |
+| `03-links` | No broken links, images have alt text |
+| `04-layout` | Nothing scrolls sideways on a phone |
+| `05-features` | Expand recommendation, resume PDF, print view |
+| `06-site-rules` | Before-you-publish checks (placeholders, inline scripts, phone or Gmail) |
+| `07-practice` | **Your turn.** 8 exercises with hints |
 
-| File | Level | What it checks | What it teaches |
-| --- | --- | --- | --- |
-| `01-smoke.spec.js` | 1 | Every page opens with the right title and heading, no console errors, 404 page, old redirect | `test`, `page.goto`, `expect`, locators, loops |
-| `02-navigation.spec.js` | 1 | Header links, logo, current-page marker | `getByRole`, `click`, `toHaveURL`, `beforeEach` |
-| `03-links.spec.js` | 2 | Internal links resolve, external links use https, images have alt | `request` fixture, `evaluateAll`, `Set` |
-| `04-layout.spec.js` | 2 | No sideways scrolling at 5 widths, one-line header, steady animation rows | `setViewportSize`, `page.evaluate`, `boundingBox` |
-| `05-features.spec.js` | 3 | Recommendation expand/collapse, resume PDF, print view, mailto, home page animation | clicks, `aria-expanded`, `emulateMedia`, `test.slow` |
-| `06-site-rules.spec.js` | 3 | Before-you-publish rules: no placeholders, no noindex, no inline scripts, no phone or Gmail | reading files with `fs`, custom messages |
-| `07-practice.spec.js` | Your turn | 8 exercises with hints, all skipped until you fill them in | everything above |
+`pages.js` lists the site's pages. Add a new page there and most tests cover it.
 
-`pages.js` is the shared list of pages. Add a page to the site, add it there, and the smoke, link, layout and placeholder tests cover it.
+## Three tips
 
-## Handy habits
-
-- **Locate like a person.** Prefer `getByRole("link", { name: "Resume" })` or `getByText(...)` over CSS classes. Use a CSS selector only when nothing else is stable.
-- **Don't add waits.** `expect(locator).toBeVisible()` already waits and retries. A fixed `waitForTimeout` is almost always the wrong tool.
-- **Record to learn.** `npx playwright codegen http://localhost:8000` writes locators for you as you click around.
-- **Debug a failure.** Run with `--debug`, or open the trace: failed tests save screenshots and a trace under `test-results/`, and the report links them.
-- **Make a test fail on purpose** once, to prove it can. For example, add `<span class="todo">x</span>` to a page and watch the placeholder test catch it.
-
-## Notes
-
-- Vercel's response headers and the analytics script do not exist on the local server, so those tests read `vercel.json` or check the tag instead of the live behaviour.
-- To point the tests at the live site, set `baseURL` in `playwright.config.js` and remove the `webServer` block. Test the live site gently: it is a real site.
-- If Chromium is already installed somewhere, set `PW_CHROMIUM_PATH=/path/to/chrome` and skip `playwright install`.
+- `npx playwright codegen http://localhost:8000` records your clicks as test code.
+- Use `getByRole("link", { name: "Resume" })` over CSS classes, and don't add waits. Playwright waits for you.
+- A failed test saves a screenshot in `test-results/`. Run `npm run report` to see it.
