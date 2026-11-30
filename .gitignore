@@ -1,6 +1,6 @@
 node_modules/
-tests/node_modules/
+tests/.venv/
 tests/test-results/
-tests/playwright-report/
+.pytest_cache/
 .DS_Store
 __pycache__/

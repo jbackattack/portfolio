@@ -30,7 +30,7 @@ Still needed: last name for page titles, a photo at `assets/jeremy.jpg` (About p
 
 ## Tests
 
-Playwright tests live in `tests/` (their own `package.json`, so they never touch the site or its Vercel build). They open every page on a desktop and a phone screen, click through the navigation, check links and layout, and catch leftover placeholders. See `tests/README.md` for how to run them and a practice file with exercises.
+Playwright tests (Python, pytest) live in `tests/`, separate from the site, so they never touch its Vercel build. They open every page on a desktop and a phone screen, click through the navigation, check links and layout, and catch leftover placeholders. See `tests/README.md` for how to run them and a practice file with exercises.
 
 ## Testimonials
 
